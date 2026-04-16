@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIHAI - Panel de Control de Devoción</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #080808;
+            --gold: #d4af37;
+            --bone: #f5f5f0;
+            --dark-gold: #8c7851;
+            --card-bg: #111111;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            background-color: var(--bg);
+            color: var(--bone);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        header { text-align: center; margin-bottom: 40px; }
+        h1 { 
+            font-family: 'Noto Serif JP', serif; 
+            color: var(--gold); 
+            letter-spacing: 10px; 
+            font-size: 1.8rem;
+            text-transform: uppercase;
+        }
+        .line {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 15px auto;
+            opacity: 0.6;
+        }
+        .subtitle {
+            font-size: 0.6rem;
+            letter-spacing: 2px;
+            color: var(--dark-gold);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .menu-grid {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .category-btn {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 22px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 2px;
+        }
+        .category-btn:active { transform: scale(0.98); }
+        .category-btn span.kanji {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-right: 12px;
+        }
+        .category-btn b {
+            font-weight: 500;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            color: var(--bone);
+        }
+        .ritual-list {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(212, 175, 55, 0.02);
+            border-left: 1px solid var(--gold);
+            border-right: 1px solid var(--gold);
+        }
+        .ritual-list.open {
+            max-height: 3000px;
+            padding: 10px 0;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--gold);
+        }
+        .ritual-card {
+            padding: 18px 25px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .ritual-card:last-child { border-bottom: none; }
+        .ritual-card h3 {
+            color: var(--gold);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+        }
+        .ritual-card h3::before {
+            content: "✦";
+            margin-right: 10px;
+            font-size: 0.6rem;
+        }
+        .ritual-card p {
+            font-size: 0.8rem;
+            color: #aaa;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.6rem;
+            color: var(--dark-gold);
+            letter-spacing: 3px;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>支配</h1>
+        <div class="line"></div>
+        <p class="subtitle">SHIHAI / REGISTRO DE ÓRDENES</p>
+    </header>
+
+    <div class="menu-grid">
+        <div class="category-btn" onclick="toggleSection('cat1')">
+            <div><span class="kanji">存在</span><b>PRESENCIA (SONZAI)</b></div>
+            <span>▼</span>
+        </div>
+        <div id="cat1" class="ritual-list">
+            <div class="ritual-card"><h3>1. Saludo Seiza</h3><p>Recibirlo de rodillas en la entrada. Rostro bajo hasta que él autorice el contacto.</p></div>
+            <div class="ritual-card"><h3>2. Silencio de Espera</h3><p>No dirigirte a él hasta que él te hable primero. Mi voz es un regalo que él concede.</p></div>
+            <div class="ritual-card"><h3>3. Mirada Cautiva</h3><p>Mantener los ojos en el suelo en su presencia. Mirarlo directamente solo bajo su mandato.</p></div>
+            <div class="ritual-card"><h3>4. Posicionamiento Bajo</h3><p>Estar siempre físicamente por debajo de su nivel (suelo, pies de la cama o sofá).</p></div>
+            <div class="ritual-card"><h3>5. Despedida Ritual</h3><p>Permanecer en posición de respeto hasta que él desaparezca de la vista al salir de casa.</p></div>
+            <div class="ritual-card"><h3>6. Sombra Fiel</h3><p>Seguir sus pasos en casa a un metro de distancia, siempre atenta a lo que pueda necesitar.</p></div>
+            <div class="ritual-card"><h3>7. Inmovilidad Impuesta</h3><p>Permanecer en la postura que él elija sin moverme hasta que su voluntad dicte lo contrario.</p></div>
+            <div class="ritual-card"><h3>8. Petición de Paso</h3><p>Pedir permiso antes de entrar o salir de cualquier estancia donde él se encuentre.</p></div>
+            <div class="ritual-card"><h3>9. Escucha de Rodillas</h3><p>Si él imparte una enseñanza o corrección, escucharla de rodillas con total atención.</p></div>
+            <div class="ritual-card"><h3>10. Altar de Orden</h3><p>Mantener sus objetos personales limpios y dispuestos como un acto de veneración diaria.</p></div>
+        </div>
+
+        <div class="category-btn" onclick="toggleSection('cat2')">
+            <div><span class="kanji">奉仕</span><b>SERVICIO (HOUSHI)</b></div>
+            <span>▼</span>
+        </div>
+        <div id="cat2" class="ritual-list">
+            <div class="ritual-card"><h3>1. Ceremonia de Calzado</h3><p>Quitarle y ponerle los zapatos cada vez que entre o salga del hogar.</p></div>
+            <div class="ritual-card"><h3>2. Servicio de Copa</h3><p>Servir cada bebida con ambas manos y cabeza inclinada, esperando su aprobación.</p></div>
+            <div class="ritual-card"><h3>3. El Baño del Amo</h3><p>Enjabonar, lavar y secar su cuerpo en la ducha, enfocada únicamente en su placer.</p></div>
+            <div class="ritual-card"><h3>4. Masaje de Pies Ritual</h3><p>Mínimo 15 minutos de masaje al terminar su jornada para aliviar su cansancio.</p></div>
+            <div class="ritual-card"><h3>5. Protocolo de Vestidor</h3><p>Preparar su ropa diaria según su gusto, asegurando que cada prenda esté impecable.</p></div>
+            <div class="ritual-card"><h3>6. Menú Devoto</h3><p>Cocinar exclusivamente lo que él desee, sirviendo su plato primero y esperando órdenes.</p></div>
+            <div class="ritual-card"><h3>7. Alimentación Asistida</h3><p>Darle de comer en la boca si él así lo requiere, con paciencia y devoción extrema.</p></div>
+            <div class="ritual-card"><h3>8. Recogida Silenciosa</h3><p>Eliminar cualquier rastro de desorden sin que él note mi presencia o esfuerzo.</p></div>
+            <div class="ritual-card"><h3>9. Preparación de Sueño</h3><p>Arreglar la cama y el ambiente antes de que él decida retirarse a descansar.</p></div>
+            <div class="ritual-card"><h3>10. Reporte de Tareas</h3><p>Enviar mensajes informando de las labores cumplidas en casa sin esperar respuesta.</p></div>
+        </div>
+
+        <div class="category-btn" onclick="toggleSection('cat3')">
+            <div><span class="kanji">財政</span><b>FINANZAS (ZAISEI)</b></div>
+            <span>▼</span>
+        </div>
+        <div id="cat3" class="ritual-list">
+            <div class="ritual-card"><h3>1. Entrega de Tickets de Rodillas</h3><p>Presentación física de cada recibo de gasto. Lo haré de rodillas, rindiendo cuentas ante tu autoridad.</p></div>
+            <div class="ritual-card"><h3>2. Petición de Asignación</h3><p>Solicitar fondos para mis necesidades reconociendo tu mando total sobre la administración del hogar.</p></div>
+            <div class="ritual-card"><h3>3. Registro de Ofrenda</h3><p>Notificar cada ingreso recibido para que sea integrado bajo tu supervisión directa.</p></div>
+            <div class="ritual-card"><h3>4. Tributo por Falta</h3><p>Aceptación consciente de una ofrenda económica compensatoria en caso de romper la armonía del pacto.</p></div>
+            <div class="ritual-card"><h3>5. Informe de Esfuerzo</h3><p>Rendir cuentas diarias de mi rendimiento laboral, honrando el sustento que tú me proporcionas.</p></div>
+            <div class="ritual-card"><h3>6. Veto de Caprichos</h3><p>Presentar deseos de compra no esenciales para que tú decidas qué se me permite adquirir.</p></div>
+            <div class="ritual-card"><h3>7. Transparencia Total</h3><p>Acceso de tu parte a mis movimientos económicos para asegurar que nada se oculta a tu mirada.</p></div>
+            <div class="ritual-card"><h3>8. Ritual de Gratitud</h3><p>Al recibir cualquier recurso de tu mano, realizaré una inclinación formal de gratitud profunda.</p></div>
+            <div class="ritual-card"><h3>9. Custodia de Bienes</h3><p>Todo objeto adquirido bajo tu mando será considerado fruto de tu benevolencia y autoridad.</p></div>
+            <div class="ritual-card"><h3>10. Disciplina Financiera</h3><p>Aceptación de recortes en mi asignación si fallo en mis deberes de obediencia o rituales.</p></div>
+        </div>
+
+        <div class="category-btn" onclick="toggleSection('cat4')">
+            <div><span class="kanji">身体</span><b>CUERPO (KARADA)</b></div>
+            <span>▼</span>
+        </div>
+        <div id="cat4" class="ritual-list">
+            <div class="ritual-card"><h3>1. Clímax Bajo Llave</h3><p>No tocarme ni buscar placer personal sin tu orden explícita. Mi éxtasis es propiedad tuya.</p></div>
+            <div class="ritual-card"><h3>2. Marcaje Hanko</h3><p>Llevar tus iniciales o firma en mi piel en el lugar que tú decidas marcar hoy.</p></div>
+            <div class="ritual-card"><h3>3. Uniforme de Propiedad</h3><p>Vestir exactamente lo que tú dictes, incluyendo lencería y calzado, sin objeciones.</p></div>
+            <div class="ritual-card"><h3>4. Disponibilidad Total</h3><p>Estar lista para tu contacto físico en el momento y lugar que tu deseo ordene.</p></div>
+            <div class="ritual-card"><h3>5. Perfume de Dueño</h3><p>Usar exclusivamente la fragancia que tú elijas para mi piel, eliminando cualquier rastro propio.</p></div>
+            <div class="ritual-card"><h3>6. Postura de Exposición</h3><p>Mantener posturas que resalten mi entrega mientras tú trabajas o descansas en el hogar.</p></div>
+            <div class="ritual-card"><h3>7. Control de Estética</h3><p>Mantenimiento estético estricto bajo tus estándares de suavidad, vello y cuidado.</p></div>
+            <div class="ritual-card"><h3>8. Joyería de Vínculo</h3><p>Llevar un accesorio cerrado que simbolice mi pertenencia indisoluble a ti.</p></div>
+            <div class="ritual-card"><h3>9. Privación de Voz</h3><p>Uso de elementos de silencio cuando tú desees que mi única comunicación sea la obediencia corporal.</p></div>
+            <div class="ritual-card"><h3>10. Pruebas de Temple</h3><p>Sostener una posición determinada por el tiempo que tu juicio decida oportuno.</p></div>
+        </div>
+    </div>
+
+    <footer>
+        TU VOLUNTAD ES MI ÚNICA LEY <br>
+        WATASHI NO SHUJIN-SAMA <br>
+        永遠にあなたのもの
+    </footer>
+
+    <script>
+        function toggleSection(id) {
+            const list = document.getElementById(id);
+            const isOpen = list.classList.contains('open');
+            
+            document.querySelectorAll('.ritual-list').forEach(l => {
+                l.classList.remove('open');
+            });
+
+            if (!isOpen) {
+                list.classList.add('open');
+            }
+        }
+    </script>
+</body>
+</html>
